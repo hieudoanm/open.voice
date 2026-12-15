@@ -3,8 +3,8 @@
 XTTS-v2 zero-shot voice cloning for the Jarvis dataset — the path to an
 actual voice (the `voice-tts` baseline stays robotic by design).
 
-Requires **Python 3.11** (coqui `TTS==0.22.0` caps at `<3.12`); uv fetches
-it automatically.
+Requires **Python 3.11** and FFmpeg; uv fetches Python automatically. The
+pipeline uses the maintained `coqui-tts` fork (still imported as `TTS`).
 
 ```bash
 make -C packages/pipelines/data/voice download export   # once

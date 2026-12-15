@@ -11,12 +11,13 @@
     "dev": "next dev",
     "prebuild": "rimraf .next out",
     "build": "next build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e:screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",
     "daisyui": "5.8.3",
-    "marked": "18.4.1",
+    "marked": "18.4.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -25,11 +26,12 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
     "kill-port": "2.0.1",
+    "playwright": "1.66.0",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "rimraf": "6.1.5",

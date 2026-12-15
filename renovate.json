@@ -4,11 +4,18 @@
   "rangeStrategy": "pin",
   "packageRules": [
     {
-      "description": "voice-xtts is pinned to Python 3.11 for coqui TTS==0.22.0; numpy 2.x requires >=3.12",
+      "description": "voice-xtts is pinned to Python 3.11; numpy 2.x requires >=3.12",
       "matchManagers": ["pep621"],
       "matchPackageNames": ["numpy"],
       "matchFileNames": ["packages/pipelines/python/voice-xtts/**"],
       "allowedVersions": "<2"
+    },
+    {
+      "description": "torch, torchaudio, and torchcodec must be validated together for voice-xtts",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["torch", "torchaudio", "torchcodec"],
+      "matchFileNames": ["packages/pipelines/python/voice-xtts/**"],
+      "groupName": "voice-xtts PyTorch audio stack"
     }
   ]
 }
