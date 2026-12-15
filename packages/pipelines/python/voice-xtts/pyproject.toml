@@ -7,18 +7,20 @@ name = "voice-xtts"
 version = "0.1.0"
 description = "XTTS-v2 voice cloning for the Jarvis dataset (coqui TTS, CPU)"
 readme = "README.md"
-# coqui TTS 0.22 requires Python <3.12
+# Keep the XTTS environment on one Python version supported by the full audio stack
 requires-python = "==3.11.18"
 license = { text = "MIT" }
 dependencies = [
-    "TTS==0.22.0",
+    "coqui-tts==0.28.0",
     "soundfile==0.14.0",
     "numpy==1.26.4",
     "scipy==1.13.1",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
+    "six==1.17.0",
     "transformers==5.27.1",
-    "torch==2.13.0",
-    "torchaudio==2.5.1",
+    "torch==2.15.0",
+    "torchaudio==2.11.1",
+    "torchcodec==1.0.0",
 ]
 
 [project.scripts]

@@ -251,6 +251,9 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Download + export Jarvis dataset
         working-directory: packages/pipelines/data/voice
         run: |
@@ -268,7 +271,9 @@ jobs:
       - name: Cache XTTS model
         uses: actions/cache@v6.1.0
         with:
-          path: ~/.local/share/tts
+          path: |
+            ~/.local/share/tts
+            ~/.cache/huggingface
           key: xtts-v2-${{ hashFiles('packages/pipelines/python/voice-xtts/configs/default.yaml') }}
 
       - name: Fine-tune (optional)

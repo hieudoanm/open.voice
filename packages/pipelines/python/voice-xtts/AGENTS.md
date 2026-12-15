@@ -34,8 +34,11 @@ zero-shot only).
 
 ## Conventions
 
-- **Python 3.11 only** (`==3.11.*`) — coqui `TTS==0.22.0` requires `<3.12`;
-  uv fetches the interpreter. Do not bump to 3.12+.
+- **Python 3.11 only** (`==3.11.*`) — pinned for a reproducible XTTS audio
+  stack; uv fetches the interpreter. Do not bump without validating
+  `coqui-tts`, torch, torchaudio, and torchcodec together.
+- **FFmpeg** must be installed on the host; torchcodec dynamically uses the
+  system FFmpeg libraries.
 - **License**: XTTS weights are CPML (non-commercial). `COQUI_TOS_AGREED=1`
   is set programmatically for headless runs — the user must accept CPML
   terms; do not present this pipeline as commercial-safe.
