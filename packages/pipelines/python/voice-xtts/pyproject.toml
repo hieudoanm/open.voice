@@ -11,7 +11,7 @@ readme = "README.md"
 requires-python = "==3.11.18"
 license = { text = "MIT" }
 dependencies = [
-    "coqui-tts==0.28.0",
+    "coqui-tts==0.29.0",
     "soundfile==0.14.0",
     "numpy==1.26.4",
     "scipy==1.13.1",

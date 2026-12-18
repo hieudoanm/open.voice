@@ -270,7 +270,7 @@ wheels = [
 
 [[package]]
 name = "coqui-tts"
-version = "0.28.0"
+version = "0.29.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyascii" },
@@ -296,14 +296,14 @@ dependencies = [
     { name = "transformers" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/14/9e/890807e2db4765ff77084b78b2515f64b1d305dd46c67cb250a5ae0202ad/coqui_tts-0.28.0.tar.gz", hash = "sha256:0d19e499cafd49a3af94af222e6937c12d64f2a27ecb81fd77df4ba3581c090c", size = 2169729, upload-time = "2026-10-19T10:44:56.929Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/8c/182b6831d61cb695d842f87938eaea2dcca0da9854bcba58798d0ee06a93/coqui_tts-0.29.0.tar.gz", hash = "sha256:ad8ca44929638315e9f71fbfba83ef0a47d17a770f75cb5a7bb590c0c26f8a0e", size = 2199472, upload-time = "2026-12-17T20:03:33.35Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/e9/1a35e0a1132e007e9988fa3cc8a5206d16eaa975e9d17d00ef5c2f8a4b3e/coqui_tts-0.28.0-py3-none-any.whl", hash = "sha256:dc50125980cf17ec859ad34fda725028b164d18dbbd96de45bde4c6bb4e6ceb5", size = 850184, upload-time = "2026-10-19T10:44:58.665Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/4c/f9496cbf3991a3b80cb36ef6f5ad8f0a3e9b0c987a761931b90a1ce1135e/coqui_tts-0.29.0-py3-none-any.whl", hash = "sha256:cfd941c5b4e8080d4bb3ef2cfc56479797750e9f1443993ddc11a7ffb715155c", size = 841352, upload-time = "2026-12-17T20:03:31.543Z" },
 ]
 
 [[package]]
 name = "coqui-tts-trainer"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "coqpit-config" },
@@ -312,9 +312,9 @@ dependencies = [
     { name = "psutil" },
     { name = "tensorboard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0d/ab/6f200e68afecc75cb4387b58c7dc89dd8cf44d8c71932eae91f227134987/coqui_tts_trainer-0.4.0.tar.gz", hash = "sha256:d1658b5ee7cfc0a5a24dafbc899dab02a58e119115762dbfc37e1062045ad41d", size = 48246, upload-time = "2026-04-10T09:00:18.354Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/07/cfa6e940300a288f18c0b5f2283a2ec3febed4b86fa0bfe07199d5e1d8f9/coqui_tts_trainer-0.5.0.tar.gz", hash = "sha256:d83ddf77ef3a472f03fd476176778e427963a0d7a56207d3e4cf1d310e991777", size = 49697, upload-time = "2026-11-19T15:48:40.738Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d6/39/d39f6a76ca10604fc90b910e6ebfd4d657f3e7b91f2979e89407ec350d0d/coqui_tts_trainer-0.4.0-py3-none-any.whl", hash = "sha256:2a2490ddd1c8ed276c7749734f9d0663bf23ce2469ff2815c16c26fd98534845", size = 54968, upload-time = "2026-04-10T09:00:19.231Z" },
+    { url = "https://files.pythonhosted.org/packages/63/43/aedaccd8196b7a03f6a866fd41f45bae17a2b69af034a3cd0d64d871716d/coqui_tts_trainer-0.5.0-py3-none-any.whl", hash = "sha256:4b4b434d09efa3ed0014e41c9200f87c70d66a9c2325039114badcf6af53c84c", size = 56259, upload-time = "2026-11-19T15:48:39.466Z" },
 ]
 
 [[package]]
@@ -1835,7 +1835,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "coqui-tts", specifier = "==0.28.0" },
+    { name = "coqui-tts", specifier = "==0.29.0" },
     { name = "numpy", specifier = "==1.26.4" },
     { name = "pyyaml", specifier = "==6.0.5" },
     { name = "scipy", specifier = "==1.13.1" },
