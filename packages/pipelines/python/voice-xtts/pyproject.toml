@@ -14,7 +14,7 @@ dependencies = [
     "coqui-tts==0.29.0",
     "soundfile==0.14.0",
     "numpy==1.26.4",
-    "scipy==1.13.1",
+    "scipy==1.18.1",
     "pyyaml==6.0.5",
     "six==1.17.0",
     "transformers==5.27.1",
