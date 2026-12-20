@@ -1,25 +1,23 @@
-name: CI
+name: CI / Release
 
 on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: false
+        default: latest
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Release
-    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -52,22 +50,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view latest --json assets -q '.assets[].name' 2>/dev/null | while read -r asset; do
-            gh release delete-asset latest "$asset" --yes || true
+          gh release view ${{ inputs.tag }} --json assets -q '.assets[].name' 2>/dev/null | while read -r asset; do
+            gh release delete-asset ${{ inputs.tag }} "$asset" --yes || true
           done
       - name: Create release if not exists
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest --title "OpenVoice (latest)" --notes-file RELEASE.md --prerelease=false
+          gh release delete ${{ inputs.tag }} --yes --cleanup-tag 2>/dev/null || true
+          gh release create ${{ inputs.tag }} --title "OpenVoice (${{ inputs.tag }})" --notes-file RELEASE.md --prerelease=false
       - name: Upload CLI binaries to release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          find release-assets -type f -exec gh release upload latest {} --clobber \;
+          find release-assets -type f -exec gh release upload ${{ inputs.tag }} {} --clobber \;
       - name: Update release notes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release edit latest --notes-file release_notes_final.md --title "OpenVoice (latest)"
+          gh release edit ${{ inputs.tag }} --notes-file release_notes_final.md --title "OpenVoice (${{ inputs.tag }})"
