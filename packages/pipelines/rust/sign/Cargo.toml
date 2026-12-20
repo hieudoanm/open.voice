@@ -1,6 +1,6 @@
 [package]
 name = "signers-pipeline"
-version = "0.1.0"
+version = "0.0.1"
 edition = "2024"
 description = "ASL recognition pipeline in Rust — features, train (smartcore RF), infer"
 license = "MIT"

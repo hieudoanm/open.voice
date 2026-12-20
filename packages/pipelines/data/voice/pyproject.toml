@@ -1,6 +1,6 @@
 [project]
 name = "voice-fetch"
-version = "0.1.0"
+version = "0.0.1"
 description = "Download the Jarvis voice dataset from Hugging Face"
 requires-python = "==3.15.2"
 dependencies = [

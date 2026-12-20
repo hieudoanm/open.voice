@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "voice-train-py"
-version = "0.1.0"
+version = "0.0.1"
 description = "Python training pipeline for the Voice character-level language detector"
 readme = "README.md"
 requires-python = "==3.15.2"

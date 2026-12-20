@@ -1,6 +1,6 @@
 [project]
 name = "signers-pipeline"
-version = "0.1.0"
+version = "0.0.1"
 description = "ASL recognition pipeline — extract landmarks, train classifier, realtime inference, ONNX export"
 readme = "README.md"
 requires-python = "==3.15.2"
