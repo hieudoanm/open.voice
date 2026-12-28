@@ -53,16 +53,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-
       - name: Sync dependencies
         run: uv sync --extra dev
 
       - name: Install MediaPipe system libraries
-        run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2 libgl1 libglib2.0-0
+        run:
+          sudo apt-get update && sudo apt-get install -y libegl1 libgles2 libgl1
+          libglib2.0-0
 
       - name: Extract landmarks from images
         env:
@@ -74,9 +71,8 @@ jobs:
       - name: Train
         run: >
           uv run signers train --csv landmarks.csv --output sign_model.pkl
-          --n-estimators "${{ inputs.n-estimators || '200' }}"
-          --test-size "${{ inputs.test-size || '0.2' }}"
-          --seed "${{ inputs.seed || '42' }}"
+          --n-estimators "${{ inputs.n-estimators || '200' }}" --test-size "${{
+          inputs.test-size || '0.2' }}" --seed "${{ inputs.seed || '42' }}"
 
       - name: Export ONNX
         run: uv run signers convert --model sign_model.pkl --output sign.onnx
@@ -108,11 +104,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-
       - name: Sync dependencies
         run: uv sync
 
@@ -121,9 +112,8 @@ jobs:
 
       - name: Fetch words into words.docslite
         run: >
-          uv run python pipeline/02-docslite.py
-          --limit "${{ inputs.words-limit || '0' }}"
-          --workers "${{ inputs.words-workers || '8' }}"
+          uv run python pipeline/02-docslite.py --limit "${{ inputs.words-limit
+          || '0' }}" --workers "${{ inputs.words-workers || '8' }}"
 
       - name: Upload docslite artifact
         uses: actions/upload-artifact@v7.0.2
@@ -150,16 +140,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          enable-cache: true
+          install: 'rust uv'
 
       - name: Download datasets
         run: packages/pipelines/data/written/fetch.sh
@@ -190,11 +174,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-
       - name: Download Jarvis dataset
         working-directory: packages/pipelines/data/voice
         run: |
@@ -218,13 +197,14 @@ jobs:
       - name: Synthesize sample
         working-directory: packages/pipelines/python/voice
         run: >
-          uv run voice-tts synthesize --checkpoint checkpoints/best.pt
-          --text "Hello, this is a test of the voice pipeline."
-          --output outputs/sample.wav
+          uv run voice-tts synthesize --checkpoint checkpoints/best.pt --text
+          "Hello, this is a test of the voice pipeline." --output
+          outputs/sample.wav
 
       - name: Export
         working-directory: packages/pipelines/python/voice
-        run: uv run voice-tts export --checkpoint checkpoints/best.pt --out exports
+        run:
+          uv run voice-tts export --checkpoint checkpoints/best.pt --out exports
 
       - name: Upload voice model artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -245,11 +225,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
 
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -274,7 +249,10 @@ jobs:
           path: |
             ~/.local/share/tts
             ~/.cache/huggingface
-          key: xtts-v2-${{ hashFiles('packages/pipelines/python/voice-xtts/configs/default.yaml') }}
+          key:
+            xtts-v2-${{
+            hashFiles('packages/pipelines/python/voice-xtts/configs/default.yaml')
+            }}
 
       - name: Fine-tune (optional)
         if: ${{ inputs.voice-xtts-finetune != '0' }}
@@ -286,9 +264,8 @@ jobs:
       - name: Synthesize sample (zero-shot clone)
         working-directory: packages/pipelines/python/voice-xtts
         run: >
-          uv run voice-xtts synthesize
-          --text "At your service, sir. All systems are operating within normal parameters."
-          --output outputs/sample.wav
+          uv run voice-xtts synthesize --text "At your service, sir. All systems
+          are operating within normal parameters." --output outputs/sample.wav
 
       - name: Upload XTTS artifacts
         uses: actions/upload-artifact@v7.0.2
