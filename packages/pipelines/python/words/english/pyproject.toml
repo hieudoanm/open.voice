@@ -5,7 +5,7 @@ description = "Analysis of the English words.docslite corpus (WordsAPI dump)"
 requires-python = "==3.15.3"
 dependencies = [
     "matplotlib==3.11.2",
-    "numpy==2.5.5",
+    "numpy==2.6.0",
     "pandas==3.1.2",
 ]
 
