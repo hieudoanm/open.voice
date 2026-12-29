@@ -1,5 +1,7 @@
 //! Command-line interface for the Voice language detector.
 
+mod figlet;
+
 mod dictate;
 mod mcp;
 mod mcp_http;
@@ -117,6 +119,7 @@ struct ServeArgs {
 }
 
 fn main() -> std::process::ExitCode {
+    eprintln!("{}", figlet::self_banner());
     let argv: Vec<String> = std::env::args().collect();
     if argv.get(1).map(String::as_str) == Some("transcribe") {
         return std::process::ExitCode::from(transcribe::run(&argv) as u8);
