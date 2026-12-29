@@ -1,7 +1,7 @@
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 PORT ?= 8899
 
-.PHONY: help serve graph analyze
+.PHONY: help serve graph analyze palindrome
 
 .DEFAULT_GOAL := help
 help: ## show targets
@@ -10,6 +10,9 @@ help: ## show targets
 serve: ## serve graph.html + out/ on http://localhost:$(PORT)
 	-lsof -ti :$(PORT) | xargs kill 2>/dev/null
 	$(PY) -m http.server $(PORT)
+
+palindrome: ## rebuild out/palindrome.txt from words.docslite
+	uv run python palindrome/palindrome.py
 
 graph: ## rebuild out/graph{,.min}.json from words.docslite
 	uv run python graph.py
