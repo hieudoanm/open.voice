@@ -1,5 +1,5 @@
 {
-  "name": "@voice/workspace",
+  "name": "@open.voice/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Monorepo for OpenVoice",
